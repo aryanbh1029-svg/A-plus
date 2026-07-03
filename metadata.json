@@ -1,0 +1,6 @@
+{
+  "name": "A+ Institute",
+  "description": "Premium coaching and tuition center for school students in Classes 6 to 12. Supporting CBSE and State boards in Ludhiana, Punjab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

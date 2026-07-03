@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Premium theme colors for A+ Institute */
+  --color-brand-primary: #0F3D91;
+  --color-brand-cyan: #00C2FF;
+  --color-brand-green: #00C853;
+  --color-brand-orange: #FF9800;
+  --color-brand-dark: #071D3A;
+  --color-brand-bg: #F6F8FC;
+}
+
+/* Custom scrollbar and premium utility styles */
+@layer utilities {
+  .glass-header {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 10px 30px -10px rgba(15, 61, 145, 0.08);
+  }
+
+  .glass-card-dark {
+    background: rgba(7, 29, 58, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-tab {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #0F3D91 0%, #00C2FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-button-primary {
+    background: linear-gradient(135deg, #0F3D91 0%, #1e5fc9 100%);
+    box-shadow: 0 4px 15px rgba(15, 61, 145, 0.25);
+  }
+
+  .gradient-button-accent {
+    background: linear-gradient(135deg, #00C2FF 0%, #0088cc 100%);
+    box-shadow: 0 4px 15px rgba(0, 194, 255, 0.25);
+  }
+
+  .gradient-button-green {
+    background: linear-gradient(135deg, #00C853 0%, #00a042 100%);
+    box-shadow: 0 4px 15px rgba(0, 200, 83, 0.25);
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* PREMIUM HOVER OVERHAUL - APPLE / STRIPE / LINEAR INSPIRED */
+  
+  /* Smooth 0.35s - 0.5s core transition */
+  .premium-transition {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Animated gradient border container and glassmorphism highlight */
+  .premium-hover-card {
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(241, 245, 249, 0.8);
+    box-shadow: 0 4px 20px -2px rgba(15, 61, 145, 0.03);
+    overflow: hidden;
+    transform-style: preserve-3d;
+  }
+
+  /* Sweep reflection highlight */
+  .premium-hover-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35) 20%,
+      rgba(255, 255, 255, 0.6) 50%,
+      transparent
+    );
+    transform: skewX(-20deg);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .premium-hover-card:hover::after {
+    left: 150%;
+    transition: left 0.9s ease-in-out;
+  }
+
+  /* Subtle gradient glowing border and lift & scale */
+  .premium-hover-card:hover {
+    background: rgba(255, 255, 255, 0.93);
+    border-color: rgba(37, 99, 235, 0.3);
+    box-shadow: 
+      0 20px 60px rgba(37, 99, 235, 0.22),
+      0 0 35px rgba(34, 211, 238, 0.12);
+  }
+
+  /* Glow icons inside cards on hover */
+  .premium-hover-card:hover svg,
+  .premium-hover-card:hover .premium-icon {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.4));
+  }
+
+  /* Moving gradient shine for buttons */
+  .premium-button-shine {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .premium-button-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2) 30%,
+      rgba(255, 255, 255, 0.4) 60%,
+      transparent
+    );
+    transform: skewX(-20deg);
+    pointer-events: none;
+  }
+
+  .premium-button-shine:hover::after {
+    animation: premium-shine 1.3s infinite;
+  }
+
+  .premium-button-shine:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 
+      0 12px 35px rgba(37, 99, 235, 0.28),
+      0 0 20px rgba(34, 211, 238, 0.15);
+  }
+
+  @keyframes premium-shine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  /* Animated underline for nav links */
+  .premium-nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+  }
+
+  .premium-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2.5px;
+    background: linear-gradient(90deg, #2563EB, #22D3EE);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 4px;
+  }
+
+  .premium-nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Image zoom with soft blue glow outline */
+  .premium-image-zoom {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .premium-image-zoom img {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .premium-image-zoom:hover img {
+    transform: scale(1.03);
+    filter: brightness(1.02);
+  }
+
+  .premium-image-zoom::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 30px rgba(37, 99, 235, 0);
+    transition: box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .premium-image-zoom:hover::after {
+    box-shadow: inset 0 0 30px rgba(37, 99, 235, 0.22);
+  }
+
+  /* PREMIUM MARQUEE WITH HOVER PAUSE EFFECT */
+  @keyframes premium-marquee-scroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .premium-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: premium-marquee-scroll 32s linear infinite;
+  }
+
+  .premium-marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  /* STATS CARDS SLIDING GRADIENT ON HOVER */
+  .stats-card-sliding-blue {
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.85) 0%, rgba(219, 234, 254, 0.6) 40%, rgba(191, 219, 254, 0.55) 70%, rgba(239, 246, 255, 0.85) 100%);
+    background-size: 200% auto;
+    background-position: left center;
+    border-color: rgba(219, 234, 254, 0.85);
+    transition: background-position 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .stats-card-sliding-blue:hover {
+    background-position: right center;
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 16px 32px rgba(59, 130, 246, 0.12), 0 4px 12px rgba(59, 130, 246, 0.04);
+  }
+
+  .stats-card-sliding-amber {
+    background: linear-gradient(135deg, rgba(254, 243, 199, 0.85) 0%, rgba(253, 230, 138, 0.6) 40%, rgba(252, 211, 77, 0.55) 70%, rgba(254, 243, 199, 0.85) 100%);
+    background-size: 200% auto;
+    background-position: left center;
+    border-color: rgba(253, 230, 138, 0.85);
+    transition: background-position 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .stats-card-sliding-amber:hover {
+    background-position: right center;
+    border-color: rgba(245, 158, 11, 0.5);
+    box-shadow: 0 16px 32px rgba(245, 158, 11, 0.12), 0 4px 12px rgba(245, 158, 11, 0.04);
+  }
+
+  .stats-card-sliding-purple {
+    background: linear-gradient(135deg, rgba(243, 232, 255, 0.85) 0%, rgba(233, 213, 255, 0.6) 40%, rgba(216, 180, 254, 0.55) 70%, rgba(243, 232, 255, 0.85) 100%);
+    background-size: 200% auto;
+    background-position: left center;
+    border-color: rgba(233, 213, 255, 0.85);
+    transition: background-position 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .stats-card-sliding-purple:hover {
+    background-position: right center;
+    border-color: rgba(139, 92, 246, 0.5);
+    box-shadow: 0 16px 32px rgba(139, 92, 246, 0.12), 0 4px 12px rgba(139, 92, 246, 0.04);
+  }
+
+  .stats-card-sliding-emerald {
+    background: linear-gradient(135deg, rgba(209, 250, 229, 0.85) 0%, rgba(167, 243, 208, 0.6) 40%, rgba(110, 231, 183, 0.55) 70%, rgba(209, 250, 229, 0.85) 100%);
+    background-size: 200% auto;
+    background-position: left center;
+    border-color: rgba(167, 243, 208, 0.85);
+    transition: background-position 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .stats-card-sliding-emerald:hover {
+    background-position: right center;
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 16px 32px rgba(16, 185, 129, 0.12), 0 4px 12px rgba(16, 185, 129, 0.04);
+  }
+}
+
+/* Animations and Mesh background */
+@keyframes mesh-pulse {
+  0% { transform: scale(1) translate(0px, 0px); }
+  33% { transform: scale(1.1) translate(30px, -50px); }
+  66% { transform: scale(0.95) translate(-20px, 20px); }
+  100% { transform: scale(1) translate(0px, 0px); }
+}
+
+.mesh-glow-1 {
+  animation: mesh-pulse 10s infinite ease-in-out;
+}
+
+.mesh-glow-2 {
+  animation: mesh-pulse 14s infinite ease-in-out reverse;
+}
+
+html, body {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #53bce2;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-repeat: repeat;
+  background-attachment: fixed;
+}
+
+@media (min-width: 768px) {
+  body {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
